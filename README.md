@@ -3,7 +3,7 @@
 A Playwright+JavaScript project containing:\
 — 5 UI tests for the Wazzup account login page\
 — 5 API tests for the user API (users and webhooks)\
-Test results are published in Allure Report, and run summaries are sent to Telegram
+Test results are published in Allure Report, and run summaries are sent to Telegram 
 
 ## Tech Stack
 
