@@ -1,8 +1,8 @@
 # Wazzup UI and API Automated Tests
 
 A Playwright+JavaScript project containing:\
-— 5 UI tests for the Wazzup account pages (login, signup and password restore forms)\
-— 5 API tests for the user API (users and webhooks)\
+— 6 UI tests for the Wazzup account pages (login form, password restore form, account settings, logout)\
+— 6 API tests for the user API (users and webhooks)\
 Test results are published in Allure Report, and run summaries are sent to Telegram 
 
 ## Tech Stack
@@ -20,11 +20,11 @@ src/
   pages/        Page Objects for each page + App facade
   api/          API clients (users, webhooks) + Api facade
   builders/     Test data builders (Faker is used here only)
-  fixtures/     app, api, anonymousApi, openedLoginPage, openedSignupPage, openedRestorePage fixtures
+  fixtures/     app, api, anonymousApi fixtures
 
 tests/
-  ui/           5 UI tests
-  api/          5 API tests
+  ui/           6 UI tests
+  api/          6 API tests
 
 .github/workflows/tests.yml   CI: tests, Allure Report, Telegram
 ```
@@ -75,7 +75,7 @@ Open `allure-report/index.html`. Before running tests again, delete the `allure-
 - Account interface language must be set to English (the tests use English text)
 - Webhook tests require a URL that returns HTTP 200 to POST requests. Previous webhook settings are restored after the test
 - API tests create users with IDs prefixed with `autotest-…` and delete them after the test
-- The signup and password restore forms are not submitted: it would create real accounts and send e-mails, so these scenarios check form validation and the state of the buttons
+- The signup form is not covered by tests: it would create real accounts. The password restore form is submitted with a generated address on `example.com`: the form shows the same confirmation for any address and no e-mail is sent to a real account
 
 ## CI
 

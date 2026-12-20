@@ -1,6 +1,14 @@
 import { test as base, expect } from '@playwright/test';
 import { App } from '../pages/index.js';
-import { Api } from '../api/index.js';
+import { Api, isSuccess } from '../api/index.js';
+
+const throwIfCleanupFailed = (steps) => {
+    const failed = steps.filter(({ result }) => !isSuccess(result));
+    if (failed.length > 0) {
+        const details = failed.map(({ label, result }) => `${label} -> ${result.status}`).join('; ');
+        throw new Error(`Test data cleanup failed: ${details}`);
+    }
+};
 
 export const test = base.extend({
     app: async ({ page }, use) => {
@@ -19,17 +27,26 @@ export const test = base.extend({
         });
         const api = new Api(context);
 
-        await use(api);
-
-        await api.webhooks.restore();
-        await api.users.deleteCreated();
-        await context.dispose();
+        try {
+            await use(api);
+        } finally {
+            try {
+                const restored = await api.webhooks.restore();
+                const deleted = await api.users.deleteCreated();
+                throwIfCleanupFailed([...restored, ...deleted]);
+            } finally {
+                await context.dispose();
+            }
+        }
     },
 
     anonymousApi: async ({ playwright, baseURL }, use) => {
         const context = await playwright.request.newContext({ baseURL });
-        await use(new Api(context));
-        await context.dispose();
+        try {
+            await use(new Api(context));
+        } finally {
+            await context.dispose();
+        }
     },
 });
 
