@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { toResult } from './response.js';
+import { toResult, isSuccess } from './response.js';
 
 export class UsersApi {
     constructor(request) {
@@ -9,8 +9,11 @@ export class UsersApi {
 
     async create(users) {
         return test.step('POST /users', async () => {
-            this.createdIds.push(...users.filter((user) => user.id).map((user) => user.id));
-            return toResult(await this.request.post('users', { data: users }));
+            const result = await toResult(await this.request.post('users', { data: users }), { textOnSuccess: true });
+            if (isSuccess(result)) {
+                this.createdIds.push(...users.filter((user) => user.id).map((user) => user.id));
+            }
+            return result;
         });
     }
 
@@ -23,12 +26,20 @@ export class UsersApi {
     }
 
     async delete(id) {
-        return test.step(`DELETE /users/${id}`, async () => toResult(await this.request.delete(`users/${id}`)));
+        const result = await test.step(`DELETE /users/${id}`, async () =>
+            toResult(await this.request.delete(`users/${id}`), { textOnSuccess: true }),
+        );
+        if (isSuccess(result)) {
+            this.createdIds = this.createdIds.filter((createdId) => createdId !== id);
+        }
+        return result;
     }
 
     async deleteCreated() {
-        for (const id of this.createdIds) {
-            await this.delete(id);
+        const steps = [];
+        for (const id of [...this.createdIds]) {
+            steps.push({ label: `DELETE /users/${id}`, result: await this.delete(id) });
         }
+        return steps;
     }
 }

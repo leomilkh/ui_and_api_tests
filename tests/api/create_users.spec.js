@@ -12,4 +12,4 @@ test('Can create five users with a single request', async ({ api }) => {
     for (const user of users) {
         expect(list.body).toContainEqual(expect.objectContaining({ id: user.id, name: user.name }));
     }
-});
+});

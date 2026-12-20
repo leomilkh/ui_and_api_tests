@@ -20,13 +20,13 @@ export class WebhooksApi {
         this.connectedUri = config.webhooksUri;
 
         return test.step('PATCH /webhooks', async () =>
-            toResult(await this.request.patch('webhooks', { data: config })),
+            toResult(await this.request.patch('webhooks', { data: config }), { textOnSuccess: true }),
         );
     }
 
     async restore() {
         if (this.previous === undefined) {
-            return;
+            return [];
         }
 
         const data = this.previous?.webhooksUri
@@ -41,8 +41,8 @@ export class WebhooksApi {
                   },
               };
 
-        await test.step('PATCH /webhooks (restore previous settings)', async () => {
-            await this.request.patch('webhooks', { data });
-        });
+        const label = 'PATCH /webhooks (restore previous settings)';
+        const result = await test.step(label, async () => toResult(await this.request.patch('webhooks', { data }), { textOnSuccess: true }));
+        return [{ label, result }];
     }
-}
+}

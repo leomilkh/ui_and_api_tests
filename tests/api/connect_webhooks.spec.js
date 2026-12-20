@@ -10,8 +10,5 @@ test('Can connect webhooks and get the settings back', async ({ api }) => {
     const current = await api.webhooks.get();
     expect(current.status).toBe(200);
     expect(current.body.webhooksUri).toBe(config.webhooksUri);
-    expect(current.body.subscriptions.messagesAndStatuses).toBe(true);
-    expect(current.body.subscriptions.channelsUpdates).toBe(true);
-    expect(current.body.subscriptions.contactsAndDealsCreation).not.toBe(true);
-    expect(current.body.subscriptions.wabaTemplatesStatus).not.toBe(true);
-});
+    expect(current.body.subscriptions).toEqual(config.subscriptions);
+});

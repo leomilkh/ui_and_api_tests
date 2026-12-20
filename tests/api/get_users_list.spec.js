@@ -16,4 +16,4 @@ test('User list returns created users with their data', async ({ api }) => {
         expect(matches).toHaveLength(1);
         expect(matches[0]).toMatchObject({ id: user.id, name: user.name });
     }
-});
+});
