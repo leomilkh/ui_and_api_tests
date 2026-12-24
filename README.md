@@ -2,7 +2,7 @@
 
 Playwright + JavaScript project: 5 UI tests (login, wrong password, empty form, password restore, logout) and 5 API tests (users and webhooks) for Wazzup. Results go to Allure TestOps and Allure Report, run summaries go to Telegram.
 
-## Structure
+## Structure 
 
 ```text
 src/
