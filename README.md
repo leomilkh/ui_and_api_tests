@@ -51,7 +51,7 @@ Repository secrets: the four `.env` variables above, `ALLURE_ENDPOINT`, `ALLURE_
 
 Allure Report:
 
-<img src="https://raw.githubusercontent.com/leomilkh/ui_and_api_tests/refs/heads/main/allure_report.png" height="450" />
+<img src="https://raw.githubusercontent.com/leomilkh/ui_and_api_tests/refs/heads/main/allure_report1.png" height="450" />
 
 Allure TestOps:
 
